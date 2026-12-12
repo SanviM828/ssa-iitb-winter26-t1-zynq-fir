@@ -1,0 +1,85 @@
+17:37:36 INFO  : updated workspace path: D:\Projects_____\WSS_project\basics\Hello_world
+17:37:36 INFO  : Marking the target connection as default Local
+17:37:36 INFO  : Marking the target connection as default Linux Agent
+17:37:36 INFO  : Marking the target connection as default XRTServer
+17:37:36 INFO  : Marking the target connection as default LinuxEmulation
+17:37:36 INFO  : Marking the target connection as default QEMU
+17:37:36 INFO  : created .gitignore file for the project D:\Projects_____\WSS_project\basics\Hello_world
+17:37:36 INFO  : cmd.exe, /C, empyro.bat repo -st "D:\Vivado\2026.2\Vitis\data\embeddedsw"
+17:37:36 INFO  : Platform platform creation started.
+17:37:36 INFO  : Using sdt generation script from D:\Vivado\2026.2\Vitis\vitis-server\scripts\platformutil.tcl
+17:37:36 INFO  : cmd.exe, /C, sdtgen.bat D:\Vivado\2026.2\Vitis\vitis-server\scripts\platformutil.tcl D:\Projects_____\WSS_project\basics\Hello_world\zynq_bd_wrapper.xsa D:\Projects_____\WSS_project\basics\Hello_world\platform\hw\sdt
+17:37:40 INFO  : [INFO]: Initializing repositories
+17:37:40 INFO  : [INFO]: Successfully set the EmbeddedSW path, refer .repo.yaml for more details.
+17:37:40 INFO  : Successfully created repository data at D:\Projects_____\WSS_project\basics\Hello_world/_ide\.wsdata
+17:37:40 INFO  : cmd.exe, /C, empyro.bat get_template_data -d C:\Users\SAYALI\AppData\Local\Temp\rigel_lopper_SAYALI4827682505121833092 -r D:\Projects_____\WSS_project\basics\Hello_world\_ide\.wsdata\.repo.yaml
+17:37:41 INFO  : Embedded Template List generated successfully
+17:37:50 INFO  : INFO: D:\Projects_____\WSS_project\basics\Hello_world\platform\hw\sdt exists. Files will be overwritten
+17:37:50 INFO  : -xsa D:\Projects_____\WSS_project\basics\Hello_world\zynq_bd_wrapper.xsa
+17:37:50 INFO  : -dir D:\Projects_____\WSS_project\basics\Hello_world\platform\hw\sdt
+17:37:50 INFO  : -board_dts 
+17:37:50 INFO  : -include_dts 
+17:37:50 INFO  : -repo D:/Vivado/2026.2/Vivado/data/system-device-tree-xlnx
+17:37:50 INFO  : -zocl disable
+17:37:50 INFO  : INFO: [Hsi 55-2053] elapsed time for repository (D:/Vivado/2026.2/Vivado/data/embeddedsw) loading 0 seconds
+17:37:50 INFO  : INFO: No Zephyr board DTSI file 'zc702.dtsi' found in <this repo>/device_tree/data/kernel_dtsi/BOARD/zephyr. User must provide the Zephyr board DTSI explicitly using the user_zephyr_dts option.
+17:37:50 INFO  : SDT generated successfully
+17:37:50 INFO  : Lopper command for cpu List generation: lopper.bat --enhanced --werror -f -O D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper -i lop-cpu-oslist.dts D:\Projects_____\WSS_project\basics\Hello_world\platform\hw\sdt\system-top.dts
+17:37:50 INFO  : cmd.exe, /C, lopper.bat --enhanced --werror -f -O D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper -i lop-cpu-oslist.dts D:\Projects_____\WSS_project\basics\Hello_world\platform\hw\sdt\system-top.dts
+17:37:52 INFO  : CPU List generated successfully
+17:37:52 INFO  : SDT generated successfully.
+17:40:15 INFO  : Using sdt generation script from D:\Vivado\2026.2\Vitis\vitis-server\scripts\platformutil.tcl
+17:40:15 INFO  : cmd.exe, /C, sdtgen.bat D:\Vivado\2026.2\Vitis\vitis-server\scripts\platformutil.tcl D:\Projects_____\WSS_project\basics\Hello_world\zynq_bd_wrapper.xsa D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper_temp_platform\zynq_bd_wrapper\hw\sdt
+17:40:28 INFO  : INFO: D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper_temp_platform\zynq_bd_wrapper\hw\sdt exists. Files will be overwritten
+17:40:28 INFO  : -xsa D:\Projects_____\WSS_project\basics\Hello_world\zynq_bd_wrapper.xsa
+17:40:28 INFO  : -dir D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper_temp_platform\zynq_bd_wrapper\hw\sdt
+17:40:28 INFO  : -board_dts 
+17:40:28 INFO  : -include_dts 
+17:40:28 INFO  : -repo D:/Vivado/2026.2/Vivado/data/system-device-tree-xlnx
+17:40:28 INFO  : -zocl disable
+17:40:28 INFO  : INFO: [Hsi 55-2053] elapsed time for repository (D:/Vivado/2026.2/Vivado/data/embeddedsw) loading 0 seconds
+17:40:28 INFO  : INFO: No Zephyr board DTSI file 'zc702.dtsi' found in <this repo>/device_tree/data/kernel_dtsi/BOARD/zephyr. User must provide the Zephyr board DTSI explicitly using the user_zephyr_dts option.
+17:40:28 INFO  : SDT generated successfully
+17:40:28 INFO  : Lopper command for cpu List generation: lopper.bat --enhanced --werror -f -O D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper -i lop-cpu-oslist.dts D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper_temp_platform\zynq_bd_wrapper\hw\sdt\system-top.dts
+17:40:28 INFO  : cmd.exe, /C, lopper.bat --enhanced --werror -f -O D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper -i lop-cpu-oslist.dts D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper_temp_platform\zynq_bd_wrapper\hw\sdt\system-top.dts
+17:40:29 INFO  : CPU List generated successfully
+17:40:37 INFO  : Platform platform_ creation started.
+17:40:37 INFO  : Lopper command for cpu List generation: lopper.bat --enhanced --werror -f -O D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper -i lop-cpu-oslist.dts D:\Projects_____\WSS_project\basics\Hello_world\platform_\hw\sdt\system-top.dts
+17:40:37 INFO  : cmd.exe, /C, lopper.bat --enhanced --werror -f -O D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper -i lop-cpu-oslist.dts D:\Projects_____\WSS_project\basics\Hello_world\platform_\hw\sdt\system-top.dts
+17:40:39 INFO  : CPU List generated successfully
+17:40:39 INFO  : SDT generated successfully.
+17:45:33 INFO  : Using sdt generation script from D:\Vivado\2026.2\Vitis\vitis-server\scripts\platformutil.tcl
+17:45:33 INFO  : cmd.exe, /C, sdtgen.bat D:\Vivado\2026.2\Vitis\vitis-server\scripts\platformutil.tcl C:\Users\SAYALI\Documents\Hello_world\zynq_bd_wrapper.xsa D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper_temp_platform\zynq_bd_wrapper\hw\sdt
+17:45:45 INFO  : INFO: D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper_temp_platform\zynq_bd_wrapper\hw\sdt exists. Files will be overwritten
+17:45:45 INFO  : -xsa C:\Users\SAYALI\Documents\Hello_world\zynq_bd_wrapper.xsa
+17:45:45 INFO  : -dir D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper_temp_platform\zynq_bd_wrapper\hw\sdt
+17:45:45 INFO  : -board_dts 
+17:45:45 INFO  : -include_dts 
+17:45:45 INFO  : -repo D:/Vivado/2026.2/Vivado/data/system-device-tree-xlnx
+17:45:45 INFO  : -zocl disable
+17:45:45 INFO  : INFO: [Hsi 55-2053] elapsed time for repository (D:/Vivado/2026.2/Vivado/data/embeddedsw) loading 1 seconds
+17:45:45 INFO  : INFO: No Zephyr board DTSI file 'zc702.dtsi' found in <this repo>/device_tree/data/kernel_dtsi/BOARD/zephyr. User must provide the Zephyr board DTSI explicitly using the user_zephyr_dts option.
+17:45:45 INFO  : SDT generated successfully
+17:45:45 INFO  : Lopper command for cpu List generation: lopper.bat --enhanced --werror -f -O D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper -i lop-cpu-oslist.dts D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper_temp_platform\zynq_bd_wrapper\hw\sdt\system-top.dts
+17:45:45 INFO  : cmd.exe, /C, lopper.bat --enhanced --werror -f -O D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper -i lop-cpu-oslist.dts D:\Projects_____\WSS_project\basics\Hello_world\.rigel_lopper_temp_platform\zynq_bd_wrapper\hw\sdt\system-top.dts
+17:45:47 INFO  : CPU List generated successfully
+17:45:53 INFO  : cmd.exe, /C, empyro.bat get_template_data -d C:\Users\SAYALI\AppData\Local\Temp\rigel_lopper_SAYALI16360898252791118351 -r D:\Projects_____\WSS_project\basics\Hello_world\_ide\.wsdata\.repo.yaml
+17:45:54 INFO  : Embedded Template List generated successfully
+20:29:32 INFO  : updated workspace path: D:\Projects_____\WSS_project\basics\Hello_world
+20:29:32 INFO  : Platform platform creation started.
+20:29:32 ERROR : Failed to create platform: platform. 'standalone' is an invalid os. Valid OSes are '[]'.
+20:29:35 INFO  : [INFO]: Initializing repositories
+20:29:35 INFO  : [INFO]: Successfully set the EmbeddedSW path, refer .repo.yaml for more details.
+20:29:35 INFO  : Successfully created repository data at C:\Users\SAYALI\AppData\Local\Temp\rigel_lopper_SAYALI9048337362871296416
+20:29:35 INFO  : cmd.exe, /C, empyro.bat get_template_data -d C:\Users\SAYALI\AppData\Local\Temp\rigel_lopper_SAYALI14936870906570832621 -r C:\Users\SAYALI\AppData\Local\Temp\rigel_lopper_SAYALI9048337362871296416\.repo.yaml
+20:29:36 INFO  : Embedded Template List generated successfully
+20:29:36 INFO  : cmd.exe, /C, empyro.bat repo -st "D:\Vivado\2026.2\Vitis\data\embeddedsw" "D:\Vivado\2026.2\Vitis\data\image-selector"
+20:29:40 INFO  : [INFO]: Initializing repositories
+20:29:40 INFO  : [INFO]: Successfully set the EmbeddedSW path, refer .repo.yaml for more details.
+20:29:40 INFO  : Successfully created repository data at D:\Projects_____\WSS_project\basics\Hello_world/_ide\.wsdata
+20:29:40 INFO  : cmd.exe, /C, empyro.bat get_template_data -d C:\Users\SAYALI\AppData\Local\Temp\rigel_lopper_SAYALI5594278175710734676 -r D:\Projects_____\WSS_project\basics\Hello_world\_ide\.wsdata\.repo.yaml
+20:29:40 INFO  : Embedded Template List generated successfully
+20:31:18 INFO  : connection terminated
+20:31:18 INFO  : connection terminated
+20:31:18 INFO  : scheduling shutdown timer for 2 seconds ...
+20:31:20 INFO  : Cleaning up emulator processes (xsim, xsimk, qemu-system) for workspace D:\Projects_____\WSS_project\basics\Hello_world\
