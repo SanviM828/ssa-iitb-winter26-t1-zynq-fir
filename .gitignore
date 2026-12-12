@@ -1,0 +1,62 @@
+# ==========================================
+# Python generated files
+# ==========================================
+
+# Python cache directories
+__pycache__/
+
+# Compiled Python bytecode
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+
+# ==========================================
+# Compiled C / C++ files
+# ==========================================
+
+# Windows executables
+*.exe
+
+# Object and compiled files
+*.o
+*.obj
+
+
+# ==========================================
+# Vivado / Vitis generated files
+# ==========================================
+
+# Vivado project cache
+.Xil/
+.cache/
+
+# Log and journal files
+*.jou
+*.log
+
+# Generated simulation output
+xsim.dir/
+*.wdb
+*.wcfg
+
+
+# ==========================================
+# Operating system files
+# ==========================================
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+
+# ==========================================
+# Editor files
+# ==========================================
+
+.vscode/
