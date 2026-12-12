@@ -1,0 +1,10 @@
+zeros 2
+impulse 4
+satmax 4
+altmax 4
+rounding 3
+short_n 6
+onehot 32
+extreme_coef 8
+random_n 100
+random_sim 100
