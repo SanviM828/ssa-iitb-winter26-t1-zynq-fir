@@ -62,7 +62,7 @@ The control FSM follows three main states:
 
 The accelerator is designed to operate at a target clock frequency of 100 MHz.
 
-For the detailed hardware architecture and datapath diagrams, refer to [`spec/fir_engine.md`](spec/fir_engine.md).
+For the detailed hardware architecture and datapath diagrams, refer to [`docs/fir_engine.md`](docs/fir_engine.md).
 
 ### Requirements and Development Environment
 
