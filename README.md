@@ -72,13 +72,12 @@ For the detailed hardware architecture and datapath diagrams, refer to [`docs/fi
 - Processing System (PS) for bare-metal software execution.
 
 **FPGA development tools**
-- AMD Xilinx Vivado: To be confirmed.
-- AMD Xilinx Vitis: To be confirmed.
+- AMD Xilinx Vivado.
+- AMD Xilinx Vitis.
 
 **Software and programming tools**
 - C for the software reference implementation and bare-metal driver.
 - Python for the golden model and test-vector generation.
-- Python version: To be confirmed.
 - Verilog/SystemVerilog for RTL development.
 - Git and GitHub for version control and collaboration.
 
