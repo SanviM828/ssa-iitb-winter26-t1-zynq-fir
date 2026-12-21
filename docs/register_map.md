@@ -288,7 +288,7 @@ The following conventions define the expected behaviour of the accelerator inter
 | Cycle counter | CYCLES measures accelerator computation time in clock cycles. |
 | Reset behaviour | ARESETN performs hardware reset; SOFT_RESET clears accelerator execution state. |
 
-##Freeze Declaration
+### Freeze Declaration
 
 We have reviewed and agreed upon the AXI4-Lite register map documented above.
 Both team members agree that:
