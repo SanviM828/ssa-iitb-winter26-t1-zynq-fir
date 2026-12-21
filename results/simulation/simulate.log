@@ -1,0 +1,56 @@
+Time resolution is 1 ps
+=====================================================================
+ T-1 FIR accelerator : self-checking testbench
+=====================================================================
+==================== SECTION A: PROTOCOL TESTS ====================
+---- A1 reset values, ID, default N_SAMPLES
+---- A2 N_SAMPLES valid and invalid values
+---- A3 coefficient write and read-back
+---- A4 IN_BUF / OUT_BUF access (all 256 entries)
+---- A5 OUT_BUF reads return 0 while BUSY
+---- A6 START while BUSY: ERROR set, block continues
+---- A6b ordering rule: no stale DONE after the START response
+---- A7 SOFT_RESET during RUN
+----  SOFT_RESET during DRAIN, in IDLE, and START+SOFT_RESET together
+---- A9 COEF / N_SAMPLES / IN_BUF writes ignored while BUSY
+---- A10 write-strobe variations
+---- A11 independent AW / W channel handshakes
+---- A12 BREADY / RREADY back-pressure, back-to-back transactions
+---- A13 reserved addresses, read-only and write-only registers
+---- A14 CYCLES count and completion signalling
+---- A15 START on / around the block-completion edge
+   delta -2: START while BUSY (running)
+   delta -1: START while BUSY (running)
+   delta 0: START on the completion edge
+   delta 1: START after completion (accepted)
+   delta 2: START after completion (accepted)
+---- A1b ARESETN asserted while a block is running
+---- protocol section: 352 checks, 0 failed, 0 monitor errors, 0 BFM protocol errors, 0 BFM timeouts
+
+==================== SECTION B: NUMERICAL TESTS ====================
+vector directory: /home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/sim/vectors
+  [PASS] set                                                                                                                              zeros :   2 blocks,    512 output samples compared, 0 mismatches
+  [PASS] set                                                                                                                            impulse :   4 blocks,   1024 output samples compared, 0 mismatches
+  [PASS] set                                                                                                                             satmax :   4 blocks,   1024 output samples compared, 0 mismatches
+  [PASS] set                                                                                                                             altmax :   4 blocks,   1024 output samples compared, 0 mismatches
+  [PASS] set                                                                                                                           rounding :   3 blocks,     17 output samples compared, 0 mismatches
+  [PASS] set                                                                                                                            short_n :   6 blocks,    306 output samples compared, 0 mismatches
+  [PASS] set                                                                                                                             onehot :  32 blocks,   8192 output samples compared, 0 mismatches
+  [PASS] set                                                                                                                       extreme_coef :   8 blocks,   2048 output samples compared, 0 mismatches
+  [PASS] set                                                                                                                           random_n : 100 blocks,  13541 output samples compared, 0 mismatches
+  [PASS] set                                                                                                                         random_sim : 100 blocks,  25600 output samples compared, 0 mismatches
+
+==================== SUMMARY ====================
+protocol checks             : 615 (failed 0)
+status monitor errors       : 0
+AXI BFM protocol errors     : 0, timeouts 0
+AXI transactions            : 60935 writes, 75475 reads
+vector sets run             : 10
+vector blocks run           : 263
+output samples compared     : 53288
+blocks with mismatches      : 0
+CYCLES mismatches (vectors) : 0
+TB-model vs vector-file diff: 0 blocks
+
+TB RESULT: PASS
+$finish called at time : 4111366 ns : File "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.srcs/sim_1/imports/tb/tb_fir_accelerator.v" Line 1269
