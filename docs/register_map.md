@@ -2,12 +2,6 @@
 
 # T-1 FIR Accelerator: AXI4-Lite Register Map
 
-| Property | Description |
-|---|---|
-| IP Identifier | `0xF1A00100` |
-| IP Version | 1.0 |
-| Interface | AXI4-Lite slave |
-| Prepared by | Member A — Hardware |
 
 This document defines the memory-mapped register interface of the T-1 FIR Accelerator. It specifies the register addresses, access permissions, bit fields, reset behaviour and software-to-hardware transaction sequence.
 
@@ -294,10 +288,13 @@ The following conventions define the expected behaviour of the accelerator inter
 | Cycle counter | CYCLES measures accelerator computation time in clock cycles. |
 | Reset behaviour | ARESETN performs hardware reset; SOFT_RESET clears accelerator execution state. |
 
-## Register Map Agreement
+### Freeze Declaration
 
-We have reviewed and agreed on the register definitions, address offsets,
-access permissions and interface behaviour specified in this document.
+We have reviewed and agreed upon the AXI4-Lite register map documented above.
+Both team members agree that:
+This document defines the agreed hardware-software interface.
+The RTL implementation and Vitis driver will follow this register map.
+Any future changes to the register map must be discussed and approved by both members before implementation.
 
 | Team Member | Role | Date |
 |---|---|---|
