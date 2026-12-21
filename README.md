@@ -91,11 +91,10 @@ A single-command rebuild and reproduction workflow will be provided once the imp
 
 | Document | Content |
 |---|---|
-| [`spec/register_map.md`](spec/register_map.md) | AXI4-Lite register map and access rules (provisional) |
-| [`spec/fir_engine.md`](spec/fir_engine.md) | Hardware architecture, block diagram, FSM and sequence diagrams |
-| [`spec/interface_compatibility.md`](spec/interface_compatibility.md) | Hardware/software compatibility statement and driver mapping |
-| [`spec/kernel_definition.md`](spec/kernel_definition.md) | Kernel and test-vector definition (Member B) |
-| [`spec/T1_FIR_Design_Parameters_Revision_C.pdf`](spec/T1_FIR_Design_Parameters_Revision_C.pdf) | Design baseline (Revision C) |
+| [`docs/register_map.md`](docs/register_map.md) | AXI4-Lite register map and access rules (provisional) |
+| [`docs/fir_engine.md`](docs/fir_engine.md) | Hardware architecture, block diagram, FSM and sequence diagrams |
+| [`docs/interface_compatibility.md`](docs/interface_compatibility.md) | Hardware/software compatibility statement and driver mapping |
+| [`docs/kernel_definition.md`](docs/kernel_definition.md) | Kernel and test-vector definition (Member B) |
 
 ## Repository Structure
 
@@ -108,12 +107,11 @@ T1-FIR-Accelerator/
 ├── LICENSE
 ├── THIRD_PARTY.md
 │
-├── spec/
+├── docs/
 │   ├── kernel_definition.md
 │   ├── register_map.md
 │   ├── fir_engine.md
-│   ├── interface_compatibility.md
-│   └── T1_FIR_Design_Parameters_Revision_B.pdf
+│   └── interface_compatibility.md
 │
 ├── rtl/                    # Planned: RTL implementation
 ├── tb/                     # Planned: Simulation testbenches
@@ -139,4 +137,4 @@ TBD: link to a recording of five minutes or less, or a note that the demo will b
 
 ## AI-use disclosure
 
-Drafts of `spec/register_map.md`, `spec/fir_engine.md`, `spec/interface_compatibility.md`, the Revision C design-parameters PDF and this README were prepared with AI assistance (Claude, Anthropic) and reviewed and verified by the authors.
+Drafts of `docs/register_map.md`, `docs/fir_engine.md`, `docs/interface_compatibility.md`, the Revision C design-parameters PDF and this README were prepared with AI assistance (Claude, Anthropic) and reviewed and verified by the authors.
