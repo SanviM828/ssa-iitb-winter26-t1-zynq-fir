@@ -42,7 +42,7 @@ Block processing: The supported block length is (N=1) to (256) samples, with a d
 
 The 36-bit accumulator accommodates the full sum of 16 signed 32-bit products without intermediate overflow.
 
-For the complete mathematical definition, sample ordering, fixed-point arithmetic and block-processing conventions, refer to [`spec/kernel_definition.md`](spec/kernel_definition.md).
+For the complete mathematical definition, sample ordering, fixed-point arithmetic and block-processing conventions, refer to [`doc/kernel_definition.md`](doc/kernel_definition.md).
 
 ### Architecture
 
