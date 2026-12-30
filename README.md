@@ -7,134 +7,184 @@
 | Member | Role | Name |
 |---|---|---|
 | A | Hardware: FIR engine RTL, AXI4-Lite slave, simulation, block design, timing and utilisation | Sanvi Majare |
-| B | Software: golden model and vectors, C reference, driver, Vitis app, timing harness | Sayali Mahajan |
+| B | Software: golden model and vectors, C reference, driver, Vitis application and timing harness | Sayali Mahajan |
 
 ## Summary
 
-A 16-tap fixed-point FIR filter accelerator implemented in the Programmable Logic (PL) of a Zynq-7000 SoC and controlled by the ARM Processing System (PS) through an AXI4-Lite memory-mapped register interface. The project combines custom hardware acceleration with a bare-metal C software driver, enabling functional verification and performance comparison between software and hardware implementations.
+A 16-tap fixed-point FIR filter accelerator implemented in the Programmable Logic (PL) of a Zynq-7000 SoC, with an AXI4-Lite memory-mapped interface for configuration and data transfer.
 
-The accelerator is designed to process input blocks using a programmable FIR kernel, with configurable coefficients, dedicated input/output buffers and a parallel multiply-accumulate datapath.
+The project combines custom hardware acceleration with a bare-metal C software driver. The accelerator uses programmable coefficients, input/output buffers and a parallel multiply-accumulate datapath.
 
-### Objectives
+## Objectives
 
-- Design and implement a hardware FIR accelerator that produces bit-exact results matching the Python and C reference models.
-- Develop a reusable AXI4-Lite interface and a bare-metal C driver for configuring, executing and retrieving FIR computations.
-- Verify functional correctness through simulation and hardware testing using predefined corner cases and randomly generated input blocks.
-- Achieve timing closure at 100 MHz and evaluate FPGA resource utilisation and power.
-- Measure and compare software and hardware execution times, reporting both compute-only and end-to-end acceleration performance.
+- Implement a hardware FIR accelerator with bit-exact output matching against the reference model.
+- Develop a reusable AXI4-Lite interface and bare-metal C driver.
+- Verify functional correctness using corner-case and randomised test vectors.
+- Integrate the accelerator into a Zynq-7000 hardware design targeting 100 MHz.
+- Evaluate hardware resource utilisation and compare software and hardware performance.
 
-### Kernel
-The accelerator implements a 16-tap causal FIR filter operating on input blocks of (N) samples. Each output sample is computed as:
+## Kernel Definition
+
+The accelerator implements a 16-tap causal FIR filter operating on input blocks of N samples. Each output is calculated as:
+
+```text
+y[n] = saturate16( (sum(h[k] * x[n-k], k=0..15) + 0x4000) >> 15)
+
+x[m] = 0 for m < 0
 ```
-y[n] = saturate16( ( sum over k = 0..15 of h[k] * x[n-k]  +  0x4000 ) >> 15 )      x[m] = 0 for m < 0
-```
 
-where samples preceding the beginning of a block are treated as zero.
+Samples preceding the beginning of a block are treated as zero.
 
-Numerical representation:
-- Input samples: signed 16-bit two's-complement integers.
-- Filter coefficients: signed 16-bit Q1.15 fixed-point values.
+**Numerical representation:**
+
+- Input samples: signed 16-bit integers.
+- Coefficients: signed 16-bit Q1.15 values.
 - Products: signed 32-bit values.
-- Accumulator: signed 36-bit exact sum.
-- Output: signed 16-bit value after rounding, scaling and saturation.
+- Accumulator: signed 36-bit.
+- Output: signed 16-bit after rounding, scaling and saturation.
 
-Block processing: The supported block length is (N=1) to (256) samples, with a default block size of 256. Filter history is cleared at the beginning of each block, and the accelerator produces (N) output samples. The first 15 outputs are partial sums due to zero-initialised history.
+**Block processing:**
 
-The 36-bit accumulator accommodates the full sum of 16 signed 32-bit products without intermediate overflow.
+- Supported block length: 1 to 256 samples.
+- Default block size: 256 samples.
+- Filter history is cleared at the beginning of each block.
+- The accelerator produces N output samples.
 
-For the complete mathematical definition, sample ordering, fixed-point arithmetic and block-processing conventions, refer to [`docs/kernel_definition.md`](docs/kernel_definition.md).
+For the complete mathematical definition and fixed-point conventions, refer to [`docs/kernel_definition.md`](docs/kernel_definition.md).
 
-### Architecture
+## Hardware Architecture and Implementation
 
-The accelerator is organised into three main components:
+The hardware accelerator consists of three main components:
 
-- **AXI4-Lite interface:** Provides the memory-mapped interface between the Zynq Processing System (PS) and the Programmable Logic (PL). It handles register access, configuration, input loading and output retrieval.
-- **FIR datapath:** Implements the 16-tap fixed-point FIR computation using a parallel multiply-accumulate architecture, consisting of 16 multipliers, an adder tree, a 36-bit accumulator, rounding, scaling and saturation logic.
-- **Control FSM:** Coordinates the computation by managing the accelerator's execution states, datapath operation and completion signalling.
+- **AXI4-Lite slave:** Handles register access, configuration and input/output data transfers.
+- **FIR datapath:** Implements the 16-tap fixed-point computation using parallel multipliers, a 36-bit accumulator, rounding and saturation.
+- **Control FSM:** Coordinates execution through `IDLE`, `RUN` and `DRAIN` states.
 
-The proposed datapath uses 16 parallel multipliers to compute the tap products, followed by accumulation and output processing. The multipliers are intended to utilise the FPGA's DSP48E1 resources, subject to synthesis and resource-utilisation analysis.
+The accelerator is packaged as custom Vivado IP and integrated with the Zynq-7000 Processing System through AXI SmartConnect and reset infrastructure.
 
-The control FSM follows three main states:
+| Parameter | Value |
+|---|---|
+| Target device | `xc7z020clg400-1` |
+| AXI base address | `0x40000000` |
+| Address range | 4 KB |
+| Target clock | 100 MHz |
 
-- `IDLE` — waits for a computation request.
-- `RUN` — performs the FIR computation.
-- `DRAIN` — completes pending datapath operations and finalises the output block.
+The design was synthesised and implemented, and a bitstream was successfully generated. Post-implementation timing analysis showed positive setup and hold slack, with no unconstrained paths reported.
 
-The accelerator is designed to operate at a target clock frequency of 100 MHz.
+## Verification and Results
 
-For the detailed hardware architecture and datapath diagrams, refer to [`docs/fir_engine.md`](docs/fir_engine.md).
+### RTL Simulation
 
-### Requirements and Development Environment
+The RTL testbench verifies AXI-Lite protocol behaviour and compares accelerator outputs against expected reference values using test vectors covering zero inputs, impulse response, saturation, rounding, short blocks, coefficient patterns and random inputs.
 
-**Hardware platform**
-- Target platform: Zynq-7000 SoC development board (exact board/device: To be confirmed).
-- Programmable Logic (PL) for FIR accelerator implementation.
-- Processing System (PS) for bare-metal software execution.
+### AXI Verification IP Simulation
 
-**FPGA development tools**
-- AMD Xilinx Vivado.
-- AMD Xilinx Vitis.
+As a physical Zynq development board was unavailable, AMD AXI Verification IP was used as the simulation-based alternative for exercising the accelerator's AXI4-Lite interface.
 
-**Software and programming tools**
-- C for the software reference implementation and bare-metal driver.
-- Python for the golden model and test-vector generation.
-- Verilog/SystemVerilog for RTL development.
-- Git and GitHub for version control and collaboration.
+A dedicated SystemVerilog testbench performed 1,000 randomised FIR blocks, transferring inputs and coefficients through AXI VIP and comparing hardware outputs against the reference model.
 
-### Reproducing the Results
+| Verification metric | Result |
+|---|---:|
+| Random blocks completed | 1,000 |
+| Samples compared | 256,000 |
+| Output mismatches | 0 |
+| Calculated FNV-1a checksum | `0x72CCE4AE` |
+| Expected checksum | `0x72CCE4AE` |
+| Result | **PASS** |
 
-The project will include scripts to automate the FPGA build, simulation and verification workflows.
+The final checksum matched `board_random.checksum`.
 
-A single-command rebuild and reproduction workflow will be provided once the implementation and automation scripts are in place. Instructions for running simulations, generating test vectors and reproducing performance measurements will be documented alongside the corresponding scripts.
+**Verification limitation:** AXI VIP simulation verifies the FIR hardware and its AXI4-Lite interface. It does not constitute physical-board testing or execution of the bare-metal C driver on the Zynq ARM processor. Physical hardware validation and serial-console testing were not performed.
+
+Implementation reports and verification evidence are available under [`results/`](results/).
+
+## Development Environment
+
+- **FPGA tools:** AMD Xilinx Vivado 2026.2, Vivado Simulator (XSim).
+- **Verification:** AMD AXI Verification IP.
+- **Hardware description:** Verilog and SystemVerilog.
+- **Software:** C and Python.
+- **Version control:** Git and GitHub.
+
+## Repository Structure
+
+The repository is organised into hardware design, software development, documentation, verification and implementation results.
+
+```text
+ssa-iitb-winter26-t1-zynq-fir/
+│
+├── T1_FIR_Accelerator_vivado_project/
+│   └── (Vivado project files, block designs, constraints and wrappers)
+│
+├── docs/
+│   ├── Day0/
+│   ├── fir_engine.md
+│   ├── interface_compatibility.md
+│   ├── kernel_definition.md
+│   └── register_map.md
+│
+├── ip_repo/                 # Packaged FIR accelerator IP
+│
+├── results/
+│   ├── implementation/      # Bitstream and implementation reports
+│   ├── simulation/          # RTL simulation results
+│   └── verification/
+│       ├── axi_vip/         # AXI connectivity verification
+│       └── axi_vip_1000/    # 1,000-block functional regression
+│
+├── rtl/                     # FIR accelerator RTL modules
+│
+├── scripts/
+│   ├── gen_vectors.py
+│   ├── golden_fir.py
+│   └── test_golden_model.py
+│
+├── sw/
+│   ├── application/
+│   ├── driver/
+│   ├── platform/
+│   └── reference/
+│
+├── tb/                      # RTL and AXI VIP testbenches
+│
+├── vectors/                 # Input and expected-output test vectors
+│
+├── .gitignore
+├── LICENSE.md
+├── README.md
+└── THIRD_PARTY.md
+```
 
 ## Documentation
 
 | Document | Content |
 |---|---|
-| [`docs/register_map.md`](docs/register_map.md) | AXI4-Lite register map and access rules (provisional) |
-| [`docs/fir_engine.md`](docs/fir_engine.md) | Hardware architecture, block diagram, FSM and sequence diagrams |
-| [`docs/interface_compatibility.md`](docs/interface_compatibility.md) | Hardware/software compatibility statement and driver mapping |
-| [`docs/kernel_definition.md`](docs/kernel_definition.md) | Kernel and test-vector definition (Member B) |
-
-## Repository Structure
-
-The repository is organised into documentation, hardware design, software development, verification and project results.
-
-```text
-T1-FIR-Accelerator/
-│
-├── README.md
-├── LICENSE
-├── THIRD_PARTY.md
-│
-├── docs/
-│   ├── kernel_definition.md
-│   ├── register_map.md
-│   ├── fir_engine.md
-│   └── interface_compatibility.md
-│
-├── rtl/                    # Planned: RTL implementation
-├── tb/                     # Planned: Simulation testbenches
-├── vectors/                # Planned: Input and expected-output vectors
-├── sw/                     # Planned: C/Python models and Vitis software
-├── scripts/                # Planned: Automation and analysis scripts
-├── results/                # Planned: Simulation and implementation results
-└── report/                 # Planned: Final project report
-```
+| [`docs/register_map.md`](docs/register_map.md) | AXI4-Lite register map and access rules |
+| [`docs/fir_engine.md`](docs/fir_engine.md) | Hardware architecture, datapath and FSM |
+| [`docs/interface_compatibility.md`](docs/interface_compatibility.md) | Hardware/software compatibility and driver mapping |
+| [`docs/kernel_definition.md`](docs/kernel_definition.md) | Kernel and test-vector definition |
 
 ## Licence
 
 Code, RTL, scripts and testbenches: Apache License 2.0 (SPDX identifier in every source file). Report, specification and figures: Creative Commons Attribution 4.0 (CC BY 4.0).
 
-- **Documentation and original figures:** Licensed under the
+Documentation and original figures: Licensed under the
   [Creative Commons Attribution 4.0 International (CC BY 4.0)](
   https://creativecommons.org/licenses/by/4.0/
   ) licence.
+  
+See [`LICENSE.md`](LICENSE.md) and [`THIRD_PARTY.md`](THIRD_PARTY.md) for details.
 
 ## Demo
 
-TBD: link to a recording of five minutes or less, or a note that the demo will be given live.
+The demonstration will be provided through a recording of five minutes or less.
 
-## AI-use disclosure
+## AI-use Disclosure
 
-Drafts of `docs/register_map.md`, `docs/fir_engine.md`, `docs/interface_compatibility.md`, the Revision C design-parameters PDF and this README were prepared with AI assistance (Claude, Anthropic) and reviewed and verified by the authors.
+AI tools (Claude, Anthropic, and ChatGPT, OpenAI) were used to assist with drafting and refining project documentation, including the README, hardware design documentation, interface compatibility documentation and design-parameter material. AI assistance was also used in developing the AXI VIP regression testbench and explaining and debugging aspects of the hardware verification workflow.
+
+AI-generated suggestions and code were reviewed by the respective authors. Documentation was cross-checked against the RTL, register definitions, block-design configuration and simulation behaviour. Register addresses, interface definitions and fixed-point arithmetic were checked against the corresponding source files and specifications.
+
+The AXI VIP testbench was checked against the C reference-model algorithms, register map and hardware implementation. Its behaviour was verified in Vivado XSim through 256,000 output-sample comparisons and a matching FNV-1a checksum.
+
+The authors reviewed and verified the submitted artefacts and remain responsible for their correctness.
