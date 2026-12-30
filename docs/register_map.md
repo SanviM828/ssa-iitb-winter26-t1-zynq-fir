@@ -298,5 +298,5 @@ Any future changes to the register map must be discussed and approved by both me
 
 | Team Member | Role | Date |
 |---|---|---|
-| Member A | Hardware / RTL | 12 December 2026 |
-| Member B | Software / Driver | 12 December 2026 |
+| Sanvi Majare | Hardware / RTL | 12 December 2026 |
+| Sayali Mahajan | Software / Driver | 12 December 2026 |
