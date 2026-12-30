@@ -1,0 +1,28 @@
+Time resolution is 1 ps
+XilinxAXIVIP: Found at Path: tb_fir_axi_vip_1000.dut.fir_axi_vip_sim_i.axi_vip_0.inst
+============================================================
+ T-1 FIR ACCELERATOR: AXI VIP 1,000-BLOCK RANDOM REGRESSION
+============================================================
+PASS: FIR IP ID = 0xf1a00100
+PROGRESS: 100/1000 blocks, 25600/256000 samples checked, rolling FNV=0x82b35ce3
+PROGRESS: 200/1000 blocks, 51200/256000 samples checked, rolling FNV=0xa3a1583d
+PROGRESS: 300/1000 blocks, 76800/256000 samples checked, rolling FNV=0x5f5244ab
+PROGRESS: 400/1000 blocks, 102400/256000 samples checked, rolling FNV=0x876d977c
+PROGRESS: 500/1000 blocks, 128000/256000 samples checked, rolling FNV=0x63500d41
+PROGRESS: 600/1000 blocks, 153600/256000 samples checked, rolling FNV=0x49683e2a
+PROGRESS: 700/1000 blocks, 179200/256000 samples checked, rolling FNV=0xf0ec6d4a
+PROGRESS: 800/1000 blocks, 204800/256000 samples checked, rolling FNV=0x87b361ca
+PROGRESS: 900/1000 blocks, 230400/256000 samples checked, rolling FNV=0x1475e339
+PROGRESS: 1000/1000 blocks, 256000/256000 samples checked, rolling FNV=0x72cce4ae
+------------------------------------------------------------
+Blocks completed : 1000
+Samples compared : 256000
+Mismatches       : 0
+FNV-1a checksum  : 0x72cce4ae
+Expected checksum: 0x72cce4ae
+============================================================
+PASS: 1,000 blocks; 256,000 samples; zero mismatches.
+PASS: final FNV-1a checksum matches board_random.checksum.
+============================================================
+Executing Axi4 End Of Simulation checks
+$finish called at time : 54651215 ns : File "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.srcs/sim_1/imports/tb/tb_fir_axi_vip_1000.sv" Line 331

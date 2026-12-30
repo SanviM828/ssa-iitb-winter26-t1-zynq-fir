@@ -1,0 +1,10 @@
+Time resolution is 1 ps
+XilinxAXIVIP: Found at Path: tb_fir_axi_vip.dut.fir_axi_vip_sim_i.axi_vip_0.inst
+======================================
+ FIR AXI VIP BASIC CONNECTIVITY TEST
+======================================
+ID response = 0
+ID data     = f1a00100
+PASS: FIR IP ID read successfully
+Executing Axi4 End Of Simulation checks
+$finish called at time : 1195 ns : File "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.srcs/sim_1/new/tb_fir_axi_vip.sv" Line 70

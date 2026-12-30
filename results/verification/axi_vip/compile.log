@@ -1,0 +1,39 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ip/fir_axi_vip_sim_axi_vip_0_0/sim/fir_axi_vip_sim_axi_vip_0_0_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ip/fir_axi_vip_sim_axi_vip_0_0/sim/fir_axi_vip_sim_axi_vip_0_0.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_axi_vip_sim_axi_vip_0_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ipshared/3fda/src/axi_lite_slave.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module axi_lite_slave
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ipshared/3fda/src/fir_control.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_control
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ipshared/3fda/src/fir_datapath.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_datapath
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ipshared/3fda/src/fir_engine.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_engine
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ipshared/3fda/src/fir_sdp_ram.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_sdp_ram
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ipshared/3fda/src/fir_accelerator_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_accelerator_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ip/fir_axi_vip_sim_fir_accelerator_top_0_0/sim/fir_axi_vip_sim_fir_accelerator_top_0_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_axi_vip_sim_fir_accelerator_top_0_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ip/fir_axi_vip_sim_smartconnect_0_0/bd_0/sim/rtl/bd_d68f.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bd_d68f
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ip/fir_axi_vip_sim_smartconnect_0_0/bd_0/ip/ip_0/sim/bd_d68f_sc_ul_0.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bd_d68f_sc_ul_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ip/fir_axi_vip_sim_smartconnect_0_0/sim/fir_axi_vip_sim_smartconnect_0_0.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_axi_vip_sim_smartconnect_0_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ip/fir_axi_vip_sim_clk_wiz_0/fir_axi_vip_sim_clk_wiz_0_clk_wiz.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_axi_vip_sim_clk_wiz_0_clk_wiz
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ip/fir_axi_vip_sim_clk_wiz_0/fir_axi_vip_sim_clk_wiz_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_axi_vip_sim_clk_wiz_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ip/fir_axi_vip_sim_xlconstant_0_0/sim/fir_axi_vip_sim_xlconstant_0_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_axi_vip_sim_xlconstant_0_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/sim/rtl/fir_axi_vip_sim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_axi_vip_sim
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.gen/sources_1/bd/fir_axi_vip_sim/hdl/fir_axi_vip_sim_wrapper.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_axi_vip_sim_wrapper
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.srcs/sim_1/new/tb_fir_axi_vip.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_fir_axi_vip
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/ip/fir_axi_vip_sim_rst_clk_wiz_100M_0/sim/fir_axi_vip_sim_rst_clk_wiz_100M_0.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'fir_axi_vip_sim_rst_clk_wiz_100M_0'

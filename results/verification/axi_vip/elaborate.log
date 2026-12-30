@@ -1,0 +1,64 @@
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/sanvi_majare/tools/Xilinx/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L axi_infrastructure_v1_2_0 -L axi_vip_v1_1_24 -L sc_util_v1_1_0 -L proc_sys_reset_v5_0_18 -L sc_ultralite_v1_0_2 -L sc_mmu_v1_0_17 -L sc_transaction_regulator_v1_0_13 -L sc_si_converter_v1_0_17 -L sc_node_v1_0_20 -L sc_switchboard_v1_0_10 -L sc_axi2sc_v1_0_12 -L sc_sc2axi_v1_0_12 -L sc_exit_v1_0_20 -L axi_infrastructure_v1_1_0 -L axi_register_slice_v2_1_38 -L xlconstant_v1_1_12 -L uvm -L xilinx_vip -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot tb_fir_axi_vip_behav xil_defaultlib.tb_fir_axi_vip xil_defaultlib.glbl -log elaborate.log 
+INFO: [XSIM 43-3493] Using 8 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-5021] port 'mb_reset' is not connected on this instance [/home/sanvi_majare/semix-wss-2026/T1_FIR_Accelerator/T1_FIR_Accelerator_vivado_project/T1_FIR_Accelerator.ip_user_files/bd/fir_axi_vip_sim/sim/rtl/fir_axi_vip_sim.v:114]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package ieee.std_logic_arith
+Compiling package xpm.vcomponents
+Compiling package xil_defaultlib.fir_axi_vip_sim_axi_vip_0_0_pkg
+Compiling package xilinx_vip.axi_vip_pkg
+Compiling package xilinx_vip.xil_common_vip_pkg
+Compiling package std.std
+Compiling package sc_util_v1_1_0.sc_util_v1_1_0_pkg
+Compiling module xilinx_vip.axi_vip_axi4pc(WDATA_WIDTH=32,RD...
+Compiling module xilinx_vip.cb
+Compiling module xilinx_vip.axi_vip_if(C_AXI_PROTOCOL=2,C_AX...
+Compiling module axi_vip_v1_1_24.axi_vip_v1_1_24_top(C_AXI_PROTOC...
+Compiling module xil_defaultlib.fir_axi_vip_sim_axi_vip_0_0
+Compiling module unisims_ver.IBUF
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=10.0,...
+Compiling module unisims_ver.BUFG
+Compiling module xil_defaultlib.fir_axi_vip_sim_clk_wiz_0_clk_wi...
+Compiling module xil_defaultlib.fir_axi_vip_sim_clk_wiz_0
+Compiling module xil_defaultlib.axi_lite_slave
+Compiling module xil_defaultlib.fir_control
+Compiling module xil_defaultlib.fir_sdp_ram_default
+Compiling module xil_defaultlib.fir_datapath
+Compiling module xil_defaultlib.fir_engine
+Compiling module xil_defaultlib.fir_accelerator_top
+Compiling module xil_defaultlib.fir_axi_vip_sim_fir_accelerator_...
+Compiling architecture fdre_v of entity unisim.FDRE [fdre_default]
+Compiling architecture fdre_v of entity unisim.FDRE [\FDRE(init='1')\]
+Compiling module xpm.xpm_cdc_single(DEST_SYNC_FF=4,IN...
+Compiling architecture srl16e_v of entity unisim.SRL16E [\SRL16E(init="1111111111111111")...]
+Compiling architecture srl16_v of entity unisim.SRL16 [\SRL16(init="1111111111111111")(...]
+Compiling architecture imp of entity proc_sys_reset_v5_0_18.lpf [\lpf(c_ext_rst_width=4,c_aux_rst...]
+Compiling architecture imp of entity proc_sys_reset_v5_0_18.upcnt_n [\upcnt_n(c_size=6)\]
+Compiling architecture imp of entity proc_sys_reset_v5_0_18.sequence_psr [sequence_psr_default]
+Compiling architecture imp of entity proc_sys_reset_v5_0_18.proc_sys_reset [\proc_sys_reset(c_family="zynq",...]
+Compiling architecture fir_axi_vip_sim_rst_clk_wiz_100m_0_arch of entity xil_defaultlib.fir_axi_vip_sim_rst_clk_wiz_100M_0 [fir_axi_vip_sim_rst_clk_wiz_100m...]
+Compiling module xpm.xpm_cdc_sync_rst(DEST_SYNC_FF=2,...
+Compiling module xil_defaultlib.bd_d68f_sc_ul_0
+Compiling module xil_defaultlib.bd_d68f
+Compiling module xil_defaultlib.fir_axi_vip_sim_smartconnect_0_0
+Compiling module xlconstant_v1_1_12.xlconstant_v1_1_12_xlconstant(CO...
+Compiling module xil_defaultlib.fir_axi_vip_sim_xlconstant_0_0
+Compiling module xil_defaultlib.fir_axi_vip_sim
+Compiling module xil_defaultlib.fir_axi_vip_sim_wrapper
+Compiling module xil_defaultlib.tb_fir_axi_vip
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_fir_axi_vip_behav
