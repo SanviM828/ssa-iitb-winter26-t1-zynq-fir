@@ -1,0 +1,40 @@
+Command: cmd.exe /C set CC= && set CXX= && empyro.bat build_app -s d:\Projects_____\WSS_project\Vitis_workspace\fir_application\src -b d:\Projects_____\WSS_project\Vitis_workspace\fir_application\build
+[INFO]: Starting Application build process
+[INFO]: Building BSP
+[INFO]: Copying headers and built archives
+[INFO]: Successfully built BSP. Generated libxil.a, libxilstandalone.a, libxiltimer.a
+[INFO]: Building Application
+[1/2] Archiving C static library D:/Projects_____/WSS_project/Vitis_workspace/fir_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libxil.a
+[2/2] ========== BSP Build Information ==========
+
+Compiler PATH: D:/Vivado/2026.2/Vitis/gnu/aarch32/nt/gcc-arm-none-eabi/bin/arm-none-eabi-gcc.exe
+
+Compiler FLAGS:  -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=D:/Projects____
+_/WSS_project/Vitis_workspace/fir_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/Xilinx.spec 
+-ID:/Projects_____/WSS_project/Vitis_workspace/fir_platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0
+
+/bsp/include  -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns -DNDEBUG
+
+
+===========================================
+** The above flags are BSP level flags. Increase verbosity to see component specific flags **
+===========================================
+[1/3] ==========Application Build Information ==========
+
+Compiler Flags:  -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=D:/Projects____
+_/WSS_project/Vitis_workspace/fir_platform/export/fir_platform/sw/standalone_ps7_cortexa9_0/Xilinx.s
+pec -ID:/Projects_____/WSS_project/Vitis_workspace/fir_platform/export/fir_platform/sw/standalone_ps
+7_cortexa9_0/include -Wall -Wextra      -O0  -g3     -U__clang__  
+
+Linker Flags:       -Wl,-T -Wl,"D:/Projects_____/WSS_project/Vitis_workspace/fir_application/src/lsc
+ript.ld" -L"D:/Projects_____/WSS_project/Vitis_workspace/fir_application/src/" -L"D:/Projects_____/W
+SS_project/Vitis_workspace/fir_platform/export/fir_platform/sw/standalone_ps7_cortexa9_0/lib/" -L"/"
+ -Wl,--start-group,-lxilstandalone,-lxiltimer,-lxil,-lgcc,-lc -Wl,--end-group
+
+===========================================
+[2/3] Building C object CMakeFiles/fir_application.elf.dir/main.c.obj
+[3/3] Linking C executable fir_application.elf
+   text	   data	    bss	    dec	    hex	filename
+
+  25867	     68	  24496	  50431	   c4ff	fir_application.elf
+
