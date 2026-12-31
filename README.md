@@ -94,6 +94,21 @@ A dedicated SystemVerilog testbench performed 1,000 randomised FIR blocks, trans
 
 The final checksum matched `board_random.checksum`.
 
+## C Driver Against the RTL
+
+The C driver (`sw/driver/fir_driver.c`) was run against the RTL in XSim. Its register accesses were passed through DPI-C to AMD AXI VIP.
+
+| Verification metric | Result |
+|---|---:|
+| Vector sets | 10 |
+| Blocks (including 1,000 random) | 1,263 |
+| Failed blocks | 0 |
+| AXI writes / reads | 332,023 / 411,915 |
+| Bad AXI responses | 0 |
+| Compute cycles | N + 7 (263 for N = 256) |
+
+Log: results/verification/week3_driver_vip.log
+
 **Verification limitation:** AXI VIP simulation verifies the FIR hardware and its AXI4-Lite interface. It does not constitute physical-board testing or execution of the bare-metal C driver on the Zynq ARM processor. Physical hardware validation and serial-console testing were not performed.
 
 Implementation reports and verification evidence are available under [`results/`](results/).
@@ -135,6 +150,7 @@ ssa-iitb-winter26-t1-zynq-fir/
 ├── rtl/                     # FIR accelerator RTL modules
 │
 ├── scripts/
+│   ├── run_vip.tcl
 │   ├── gen_vectors.py
 │   ├── golden_fir.py
 │   └── test_golden_model.py
@@ -142,7 +158,7 @@ ssa-iitb-winter26-t1-zynq-fir/
 ├── sw/
 │   ├── application/
 │   ├── driver/
-│   ├── platform/
+│   ├── platform/   # mock, xsim and zynq register access
 │   └── reference/
 │
 ├── tb/                      # RTL and AXI VIP testbenches
