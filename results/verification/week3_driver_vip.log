@@ -1,0 +1,196 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 10-dec-2027.
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Thu Dec 31 19:05:47 2026
+# Process ID         : 25964
+# Current directory  : D:/fir
+# Command line       : vivado.exe -mode batch -source scripts/run_vip.tcl -log results/week3_driver_vip.log -nojournal
+# Log file           : D:/fir/results/week3_driver_vip.log
+# Journal file       : 
+# Running On         : LAPTOP-1F830UR3
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 155H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 22
+# Host memory        : 16660 MB
+# Swap memory        : 19350 MB
+# Total Virtual      : 36010 MB
+# Available Virtual  : 2247 MB
+#-----------------------------------------------------------
+source scripts/run_vip.tcl
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# set env(FIR_ROOT) $root
+# file mkdir $root/results $root/build
+# cd $root/build
+# create_project -force vip_sim ./vip_sim -part xc7z020clg400-1
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:07 . Memory (MB): peak = 582.078 ; gain = 301.527
+# add_files [glob $root/rtl/*.v]
+# add_files -fileset sim_1 $root/tb/tb_driver_vip.sv
+# create_ip -name axi_vip -vendor xilinx.com -library ip -module_name axi_vip_0
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Vivado/2026.2/Vivado/data/ip'.
+# set_property -dict [list CONFIG.INTERFACE_MODE {MASTER} CONFIG.PROTOCOL {AXI4LITE} \
+#     CONFIG.ADDR_WIDTH {12} CONFIG.DATA_WIDTH {32}] [get_ips axi_vip_0]
+# generate_target all [get_ips axi_vip_0]
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'axi_vip_0'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'axi_vip_0'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'axi_vip_0'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'axi_vip_0'...
+# exec {*}[auto_execok xsc] $root/tb/dpi_test.c $root/sw/driver/fir_driver.c $root/sw/reference/fir_ref.c \
+#     --gcc_compile_options -I$root/sw/platform/xsim \
+#     --gcc_compile_options -I$root/sw/driver \
+#     --gcc_compile_options -I$root/sw/reference >@stdout
+# set_property top tb_driver_vip [get_filesets sim_1]
+# set_property -name {xsim.elaborate.xelab.more_options} \
+#     -value "-sv_root $root/build/xsim.dir/work/xsc -sv_lib dpi" -objects [get_filesets sim_1]
+# set_property -name {xsim.simulate.runtime} -value {0ns} -objects [get_filesets sim_1]
+# launch_simulation
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Vivado 12-28535] Process started - Thu Dec 31 19:05:59 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_driver_vip'
+INFO: [Vivado 12-5698] Checking validity of IPs in the design for the 'XSim' simulator...
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'D:/fir/build/vip_sim/vip_sim.sim/sim_1/behav/xsim'
+INFO: [Vivado 12-13660] Precompiled IP simulation library mode is enabled (default). The design IP libraries will be referenced from the compiled library path. Please note that if the precompiled version of the library is not found from the path or the IP is in locked state, then the library source files for these IPs will be compiled locally as part of the compile order.
+INFO: [Vivado 12-4795] Using compiled simulation libraries for IPs
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'D:/Vivado/2026.2/Vivado/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File 'D:/Vivado/2026.2/Vivado/data/xsim/xsim.ini' copied to run dir:'D:/fir/build/vip_sim/vip_sim.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_driver_vip' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'D:/fir/build/vip_sim/vip_sim.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -L axi_vip_v1_1_24 -L xilinx_vip -prj tb_driver_vip_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/fir/build/vip_sim/vip_sim.gen/sources_1/ip/axi_vip_0/sim/axi_vip_0_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/fir/build/vip_sim/vip_sim.gen/sources_1/ip/axi_vip_0/sim/axi_vip_0.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module axi_vip_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/fir/rtl/axi_lite_slave.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module axi_lite_slave
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/fir/rtl/fir_accelerator_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_accelerator_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/fir/rtl/fir_control.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_control
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/fir/rtl/fir_datapath.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_datapath
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/fir/rtl/fir_engine.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_engine
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/fir/rtl/fir_sdp_ram.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fir_sdp_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/fir/tb/tb_driver_vip.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_driver_vip
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/fir/build/vip_sim/vip_sim.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'D:/fir/build/vip_sim/vip_sim.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L axi_infrastructure_v1_2_0 -L axi_vip_v1_1_24 -L uvm -L xilinx_vip -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot tb_driver_vip_behav xil_defaultlib.tb_driver_vip xil_defaultlib.glbl -log elaborate.log -sv_root D:/fir/build/xsim.dir/work/xsc -sv_lib dpi"
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/Vivado/2026.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L axi_infrastructure_v1_2_0 -L axi_vip_v1_1_24 -L uvm -L xilinx_vip -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot tb_driver_vip_behav xil_defaultlib.tb_driver_vip xil_defaultlib.glbl -log elaborate.log -sv_root D:/fir/build/xsim.dir/work/xsc -sv_lib dpi 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.axi_vip_0_pkg
+Compiling package xilinx_vip.axi_vip_pkg
+Compiling package xilinx_vip.xil_common_vip_pkg
+Compiling package std.std
+Compiling module xilinx_vip.axi_vip_axi4pc(WADDR_WIDTH=13,RA...
+Compiling module xilinx_vip.cb
+Compiling module xilinx_vip.axi_vip_if(C_AXI_PROTOCOL=2,C_AX...
+Compiling module axi_vip_v1_1_24.axi_vip_v1_1_24_top(C_AXI_PROTOC...
+Compiling module xil_defaultlib.axi_vip_0
+Compiling module xil_defaultlib.axi_lite_slave
+Compiling module xil_defaultlib.fir_control
+Compiling module xil_defaultlib.fir_sdp_ram_default
+Compiling module xil_defaultlib.fir_datapath
+Compiling module xil_defaultlib.fir_engine
+Compiling module xil_defaultlib.fir_accelerator_top
+Compiling module xil_defaultlib.tb_driver_vip
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_driver_vip_behav
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:12 . Memory (MB): peak = 606.258 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '12' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'D:/fir/build/vip_sim/vip_sim.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_driver_vip_behav -key {Behavioral:sim_1:Functional:tb_driver_vip} -tclbatch {tb_driver_vip.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_driver_vip.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 0ns
+XilinxAXIVIP: Found at Path: tb_driver_vip.vip.inst
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_driver_vip_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 0ns
+launch_simulation: Time (s): cpu = 00:00:00 ; elapsed = 00:00:18 . Memory (MB): peak = 621.668 ; gain = 19.062
+# run all
+WARNING: 75 ns tb_driver_vip.vip.inst.IF.WREADY_eight_cycle_chk : XILINX_WREADY_MAX_RESET: WREADY must go low after 8 cycles following the first clock edge that ARESETn goes low--UG1037 Xilinx IP generally deasserts all VALID and READY outputs within eight cycles of reset. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+WARNING: 75 ns tb_driver_vip.vip.inst.IF.AWREADY_eight_cycle_chk : XILINX_AWREADY_MAX_RESET: AWREADY must go low after 8 cycles following the first clock edge that ARESETn goes low--UG1037 Xilinx IP generally deasserts all VALID and READY outputs within eight cycles of reset. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+WARNING: 75 ns tb_driver_vip.vip.inst.IF.ARREADY_eight_cycle_chk : XILINX_ARREADY_MAX_RESET: ARREADY must go low after 8 cycles following the first clock edge that ARESETn goes low--UG1037 Xilinx IP generally deasserts all VALID and READY outputs within eight cycles of reset. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+WARNING: 205 ns tb_driver_vip.vip.inst.IF.AWREADY_one_cycle_chk : XILINX_AWREADY_RESET: AWREADY must be low for the first clock edge that ARESETn goes high--PG101 XILINX_AWREADY_RESET. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+WARNING: 205 ns tb_driver_vip.vip.inst.IF.WREADY_one_cycle_chk : XILINX_WREADY_RESET: WREADY must be low for the first clock edge that ARESETn goes high--PG101 XILINX_WREADY_RESET. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+WARNING: 205 ns tb_driver_vip.vip.inst.IF.ARREADY_one_cycle_chk : XILINX_ARREADY_RESET: ARREADY must be low for the first clock edge that ARESETn goes high--PG101 XILINX_ARREADY_RESET. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+set zeros done
+set impulse done
+set satmax done
+set altmax done
+set rounding done
+set short_n done
+set onehot done
+set extreme_coef done
+set random_n done
+set random_sim done
+random 50/1000
+random 100/1000
+random 150/1000
+random 200/1000
+random 250/1000
+random 300/1000
+random 350/1000
+random 400/1000
+random 450/1000
+random 500/1000
+random 550/1000
+random 600/1000
+random 650/1000
+random 700/1000
+random 750/1000
+random 800/1000
+random 850/1000
+random 900/1000
+random 950/1000
+random 1000/1000
+reference fnv1a32 = 0x72CCE4AE
+DRIVER RESULT: PASS (10 vector sets, 1263 blocks, 0 failed)
+AXI writes 332023, reads 411915, bad responses 0
+Executing Axi4 End Of Simulation checks
+$finish called at time : 46358955 ns : File "D:/fir/tb/tb_driver_vip.sv" Line 65
+run: Time (s): cpu = 00:00:15 ; elapsed = 00:56:55 . Memory (MB): peak = 621.668 ; gain = 0.000
+# close_sim
+INFO: Simulation Memory Usage: 8933048 KB (Peak: 8933048 KB)
+INFO: Simulation CPU Usage: 3330077 ms
+INFO: [Simtcl 6-16] Simulation closed
+close_sim: Time (s): cpu = 00:00:00 ; elapsed = 00:00:26 . Memory (MB): peak = 621.668 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 31 20:03:39 2026...
